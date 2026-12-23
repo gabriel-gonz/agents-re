@@ -28,13 +28,13 @@ Agent Skills provide discoverable instructions, not a guaranteed workflow engine
 
 | Skill | Path | Select when |
 |---|---|---|
-| Discovery & Reverse Engineering | `skills/discovery/SKILL.md` | New/unknown repository, unclear behavior, root-cause analysis, requirements discovery |
-| Architecture Design | `skills/architecture/SKILL.md` | New system, consequential boundaries/contracts, architectural change |
-| Technical Planning | `skills/technical-planning/SKILL.md` | Multi-step feature, migration, risky change, sequencing/dependencies |
-| Implementation & Refactoring | `skills/implementation/SKILL.md` | User authorized code/config changes |
-| Quality Assurance | `skills/quality-assurance/SKILL.md` | Any behavior change, defect fix, release decision, regression concern |
-| Optimization | `skills/optimization/SKILL.md` | Measurable performance, security, reliability or resilience work |
-| Documentation & Maintenance | `skills/documentation-maintenance/SKILL.md` | Handoffs, behavior/architecture changes, operational docs, continuity |
+| Discovery & Reverse Engineering | `../discovery/SKILL.md` | New/unknown repository, unclear behavior, root-cause analysis, requirements discovery |
+| Architecture Design | `../architecture/SKILL.md` | New system, consequential boundaries/contracts, architectural change |
+| Technical Planning | `../technical-planning/SKILL.md` | Multi-step feature, migration, risky change, sequencing/dependencies |
+| Implementation & Refactoring | `../implementation/SKILL.md` | User authorized code/config changes |
+| Quality Assurance | `../quality-assurance/SKILL.md` | Any behavior change, defect fix, release decision, regression concern |
+| Optimization | `../optimization/SKILL.md` | Measurable performance, security, reliability or resilience work |
+| Documentation & Maintenance | `../documentation-maintenance/SKILL.md` | Handoffs, behavior/architecture changes, operational docs, continuity |
 
 ## Adaptive routing
 
@@ -47,7 +47,7 @@ Agent Skills provide discoverable instructions, not a guaranteed workflow engine
 - **Performance/security/reliability:** Optimization begins with baseline/threat model; use Implementation and QA for approved remediations.
 - **Documentation-only request:** Documentation & Maintenance; do not invent code validation.
 
-Use `skills/_shared/references/stage-routing.md` for additional routing examples and `skills/_shared/references/quality-gates.md` for gates.
+Use `../_shared/references/stage-routing.md` for additional routing examples and `../_shared/references/quality-gates.md` for gates.
 
 ## Orchestration protocol
 
