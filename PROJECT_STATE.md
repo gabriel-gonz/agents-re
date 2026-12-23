@@ -1,47 +1,50 @@
 # Project State — Software Engineering Lifecycle (SEL)
 
-> Living continuity snapshot. Update this file at the end of meaningful work sessions. Record verified facts only.
+> Living continuity snapshot. Record verified facts only.
 
 ## Project identity
 - **Name:** Software Engineering Lifecycle (SEL)
-- **Purpose:** Reusable, tool-agnostic prompts and templates to guide software projects through discovery, architecture, planning, implementation, verification, optimization, and maintenance.
-- **Scope:** Greenfield projects, existing systems, refactors, migrations, maintenance, and incident-driven work.
-- **Status:** Initial framework baseline.
+- **Purpose:** Reusable, tool-agnostic prompts, Agent Skills, lifecycle gates, and templates for software engineering work.
+- **Scope:** Greenfield, existing systems, refactors, migrations, maintenance, optimization, and incident-driven work.
+- **Status:** Agent Skills implementation prepared on an independent feature branch; awaiting review.
 
 ## Repository conventions
-- Specialist prompts live in `prompts/`.
-- Reusable project artifacts live in `templates/`.
-- The Orchestrator selects stages adaptively; it does not force a linear lifecycle.
-- Project-specific facts belong in the consuming project's own state/documentation, not in generic SEL prompts.
+- `skills/<skill-name>/SKILL.md`: open Agent Skills format (YAML frontmatter + Markdown instructions).
+- `skills/_shared/references/`: shared engineering principles, quality gates, and stage routing.
+- `prompts/`: original full reference prompts retained for compatibility and manual use.
+- `templates/`: reusable project artifacts.
+- Project-specific facts belong in the consuming project's own state/documentation.
 
-## Lifecycle stages
-1. Discovery & Reverse Engineering
-2. Architecture Design
-3. Technical Planning & Migration Strategy
-4. Implementation & Refactoring
-5. Quality Assurance & Regression Testing
-6. Performance, Security & Reliability Optimization
-7. Technical Documentation & Maintenance
-8. SEL Orchestrator (coordination across stages)
+## Skills
+1. `sel-orchestrator`
+2. `discovery`
+3. `architecture`
+4. `technical-planning`
+5. `implementation`
+6. `quality-assurance`
+7. `optimization`
+8. `documentation-maintenance`
 
-## Current decisions
-- Keep prompts technology- and tool-agnostic.
-- Require evidence-based reporting; distinguish facts, hypotheses, assumptions, and unknowns.
-- Prefer incremental, testable changes and preserve existing behavior.
-- Avoid duplicated logic; introduce abstractions only for real boundaries or variation.
-- Require explicit authorization for destructive or irreversible actions.
-- Use traceability from requirements to implementation and tests.
+## Decisions
+- Adopt the open Agent Skills directory format: each skill has a matching directory and `SKILL.md` with required `name` and `description` frontmatter.
+- Keep the eight original prompts intact as reference material.
+- The orchestrator routes adaptively; all stages are not mandatory for every request.
+- Skills are portable instructions; automatic discovery/activation and nested invocation depend on the host client.
+- Shared principles and gates are centralized to reduce duplicated instructions.
+- No tool-specific `allowed-tools` are declared; host support for that optional field varies.
+- Preserve explicit authorization boundaries for destructive, publishing, merge, and release actions.
 
-## Current verification
-- Initial documentation structure created.
-- No software implementation or automated test suite is part of this documentation-only repository baseline.
+## Verification
+- Source prompts and templates inspected from `main`.
+- Skill files authored to the Agent Skills format.
+- Structural validation is performed by `scripts/validate_skills.py`.
+- No application source code is included; validation is documentation/format validation, not software behavior testing.
 
-## Next steps
-- Review the framework and tailor prompt wording to the user's preferred workflow.
-- Add examples or domain-specific extensions only when they provide reusable value.
-- Version the framework once its first review is complete.
+## Current work
+- **Base:** `main`
+- **Working branch:** `feature/sel-agent-skills`
+- **Next:** Run structural validation, inspect branch diff, and open a PR to `main`.
+- **Merge status:** Not merged; requires review/approval.
 
-## Session handoff
-- **Last updated:** Initial repository setup.
-- **Current branch:** `feature/sel-framework` (framework content branch).
-- **Next action:** Review the branch contents and open a pull request to `main` when ready.
+## Handoff
+This branch adds eight Agent Skills, three shared reference documents, a validator, and updated repository guidance. Original prompts and templates remain unchanged.
